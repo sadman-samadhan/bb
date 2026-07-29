@@ -22,6 +22,7 @@ function SubjectsContent() {
   const searchParams = useSearchParams();
   const initialTab = searchParams.get('tab') || 'focus-writing';
   const [activeTab, setActiveTab] = useState<string>(initialTab);
+  const [essayLanguageFilter, setEssayLanguageFilter] = useState<'All' | 'English' | 'Bangla'>('All');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const { theme } = useTheme();
   const isLight = theme === 'warm-light';
@@ -37,6 +38,10 @@ function SubjectsContent() {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  const filteredEssays = essayLanguageFilter === 'All'
+    ? MODEL_ESSAYS
+    : MODEL_ESSAYS.filter((e) => e.language === essayLanguageFilter);
+
   return (
     <div className="space-y-6">
 
@@ -50,13 +55,13 @@ function SubjectsContent() {
             : 'bg-teal-950/60 text-teal-300 border-teal-800/60'
         }`}>
           <BookOpen className="w-3.5 h-3.5" />
-          <span>Curated Exam Study Material</span>
+          <span>Complete Exam Material Bank</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold">
           Subject Study Material Explorer
         </h1>
         <p className={`text-xs sm:text-sm mt-1 ${isLight ? 'text-stone-600' : 'text-zinc-400'}`}>
-          Deep-dive materials, high-yield rules, model essays, banking glossary, and translation passages customized for long reading sessions.
+          20 Focus Essays (10 English + 10 Bangla), 8 Bangla Grammar Modules, 14 Banking Terms with Full Forms & 2026 News.
         </p>
       </div>
 
@@ -73,7 +78,7 @@ function SubjectsContent() {
           }`}
         >
           <FileText className="w-4 h-4" />
-          <span>Focus & Argumentative Essays</span>
+          <span>Focus Essays (20 Models)</span>
         </button>
 
         <button
@@ -85,7 +90,19 @@ function SubjectsContent() {
           }`}
         >
           <BookOpen className="w-4 h-4" />
-          <span>Bangla Grammar (১০ নম্বর)</span>
+          <span>Bangla Grammar (৮টি মডিউল)</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('banking-gk')}
+          className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex-shrink-0 ${
+            activeTab === 'banking-gk'
+              ? isLight ? 'bg-emerald-800 text-white' : 'bg-emerald-950/80 text-emerald-300 border border-emerald-700'
+              : isLight ? 'text-stone-600 hover:bg-[#e9e5d9]' : 'text-zinc-400 hover:bg-[#25282d]'
+          }`}
+        >
+          <Landmark className="w-4 h-4" />
+          <span>Banking Terms (14 Terms) & GK</span>
         </button>
 
         <button
@@ -98,18 +115,6 @@ function SubjectsContent() {
         >
           <Languages className="w-4 h-4" />
           <span>English Language Proficiency</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('banking-gk')}
-          className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex-shrink-0 ${
-            activeTab === 'banking-gk'
-              ? isLight ? 'bg-emerald-800 text-white' : 'bg-emerald-950/80 text-emerald-300 border border-emerald-700'
-              : isLight ? 'text-stone-600 hover:bg-[#e9e5d9]' : 'text-zinc-400 hover:bg-[#25282d]'
-          }`}
-        >
-          <Landmark className="w-4 h-4" />
-          <span>Banking Terms & GK</span>
         </button>
 
         <button
@@ -129,42 +134,29 @@ function SubjectsContent() {
       {activeTab === 'focus-writing' && (
         <div className="space-y-6">
 
-          {/* Must Quote Statistics Banner */}
-          <div className={`p-5 rounded-2xl border space-y-3 ${
-            isLight ? 'bg-[#ffffff] border-[#e2decb]' : 'bg-[#202327] border-[#31363c]'
-          }`}>
-            <div className="flex items-center space-x-2">
-              <TrendingUp className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-              <h2 className="text-sm font-bold">Must-Quote Economic Data Bank (2026)</h2>
-            </div>
-            <p className={`text-xs ${isLight ? 'text-stone-600' : 'text-zinc-400'}`}>
-              Quoting exact figures elevates essay scores in subjective marking. Click to copy statistics.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-              {ECONOMIC_STATS.map((stat, idx) => (
-                <div key={idx} className={`p-3.5 rounded-xl border space-y-1.5 ${
-                  isLight ? 'bg-[#f8f6f0] border-[#e2decb]' : 'bg-[#181a1d] border-[#2b2f35]'
-                }`}>
-                  <div className="flex justify-between items-start">
-                    <span className="text-[11px] font-semibold line-clamp-1 opacity-90">{stat.indicator}</span>
-                    <button
-                      onClick={() => copyText(`${stat.indicator}: ${stat.value} (${stat.asOfDate})`, `stat-${idx}`)}
-                      className="opacity-60 hover:opacity-100 transition-opacity p-1"
-                      title="Copy statistic"
-                    >
-                      {copiedId === `stat-${idx}` ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                    </button>
-                  </div>
-                  <p className={`text-base font-extrabold ${isLight ? 'text-amber-800' : 'text-amber-400'}`}>{stat.value}</p>
-                  <p className="text-[10px] opacity-70">{stat.asOfDate}</p>
-                </div>
+          {/* Filter Bar */}
+          <div className="flex items-center justify-between bg-slate-900/40 p-2 rounded-xl border border-slate-800">
+            <span className="text-xs font-bold px-3 text-slate-300">Total Essays Available: {MODEL_ESSAYS.length} (10 English + 10 Bangla)</span>
+            <div className="flex space-x-1">
+              {(['All', 'English', 'Bangla'] as const).map((lang) => (
+                <button
+                  key={lang}
+                  onClick={() => setEssayLanguageFilter(lang)}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+                    essayLanguageFilter === lang
+                      ? 'bg-teal-700 text-white'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  {lang}
+                </button>
               ))}
             </div>
           </div>
 
           {/* Model Essays List */}
           <div className="space-y-6">
-            {MODEL_ESSAYS.map((essay) => (
+            {filteredEssays.map((essay) => (
               <div key={essay.id} className={`p-6 sm:p-7 rounded-2xl border space-y-5 ${
                 isLight ? 'bg-[#ffffff] border-[#e2decb] text-stone-800' : 'bg-[#202327] border-[#31363c] text-zinc-100'
               }`}>
@@ -217,19 +209,7 @@ function SubjectsContent() {
                   </div>
                 </div>
 
-                {/* Paragraph Outline */}
-                <div className={`p-4 rounded-xl border space-y-2 ${
-                  isLight ? 'bg-[#f4f0e6]/60 border-[#e2decb]' : 'bg-[#181a1d]/60 border-[#2b2f35]'
-                }`}>
-                  <span className="text-xs font-bold">Paragraph Structure & Logical Flow:</span>
-                  <ol className={`list-decimal list-inside space-y-1 text-xs ${isLight ? 'text-stone-700' : 'text-zinc-300'}`}>
-                    {essay.outline.map((item, i) => (
-                      <li key={i} className="leading-relaxed"><span>{item}</span></li>
-                    ))}
-                  </ol>
-                </div>
-
-                {/* Full Essay Content - Muted Reading Typography */}
+                {/* Full Essay Content */}
                 <div className={`p-5 rounded-xl border text-sm leading-relaxed font-serif whitespace-pre-line ${
                   isLight ? 'bg-[#fcfbfa] border-[#e2decb] text-stone-800' : 'bg-[#16181a] border-[#282c32] text-zinc-200'
                 }`}>
@@ -247,9 +227,9 @@ function SubjectsContent() {
       {activeTab === 'bangla-grammar' && (
         <div className="space-y-6">
           <div className={`p-5 rounded-2xl border ${isLight ? 'bg-[#ffffff] border-[#e2decb]' : 'bg-[#202327] border-[#31363c]'}`}>
-            <h2 className="text-lg font-bold mb-1">বাংলা ব্যাকরণ (১০ নম্বর) — নির্দিষ্ট সিলেবাস গাইড</h2>
+            <h2 className="text-lg font-bold mb-1">বাংলা ব্যাকরণ (১০ নম্বর) — সম্পূর্ণ ৮টি মডিউল</h2>
             <p className={`text-xs ${isLight ? 'text-stone-600' : 'text-zinc-400'}`}>
-              কারক ও বিভক্তি, সমাস, সন্ধি বিচ্ছেদ, বাগধারা, বানান শুদ্ধি, বাক্য শুদ্ধি, এক কথায় প্রকাশ।
+              সন্ধি বিচ্ছেদ, বাক্য শুদ্ধিকরণ, এক কথায় প্রকাশ, প্রায় সমোচ্চারিত ভিন্নার্থক শব্দ, কারক ও বিভক্তি, সমাস, বাগধারা ও প্রবাদ-প্রবচন, এবং ভুল ও শুদ্ধ বানান।
             </p>
           </div>
 
@@ -299,7 +279,90 @@ function SubjectsContent() {
         </div>
       )}
 
-      {/* TAB 3: ENGLISH LANGUAGE PROFICIENCY */}
+      {/* TAB 3: BANKING TERMS & GK */}
+      {activeTab === 'banking-gk' && (
+        <div className="space-y-6">
+          <div className={`p-5 rounded-2xl border ${isLight ? 'bg-[#ffffff] border-[#e2decb]' : 'bg-[#202327] border-[#31363c]'}`}>
+            <h2 className="text-lg font-bold mb-1">Financial & Banking Knowledge (14 Core Terms) & GK</h2>
+            <p className={`text-xs ${isLight ? 'text-stone-600' : 'text-zinc-400'}`}>
+              CRR, SLR, Repo, SDF, SLF, NPL, CAMELS, Basel III, SWIFT, L/C, Call Money Rate, Treasury Bills, Agent Banking, MFS with Full Forms, Explanations, and 2026 Updates.
+            </p>
+          </div>
+
+          {/* Banking Terms */}
+          <div className="space-y-4">
+            <h3 className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-emerald-800' : 'text-emerald-400'}`}>
+              14 High-Yield Banking Terms & Central Bank Definitions
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {BANKING_TERMS.map((term) => (
+                <div key={term.id} className={`p-5 rounded-2xl border space-y-2.5 ${
+                  isLight ? 'bg-[#ffffff] border-[#e2decb]' : 'bg-[#202327] border-[#31363c]'
+                }`}>
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-base font-bold">{term.term}</h4>
+                    {term.acronym && (
+                      <span className={`text-xs font-extrabold px-2 py-0.5 rounded border ${
+                        isLight ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-amber-950/60 text-amber-300 border-amber-800/60'
+                      }`}>
+                        {term.acronym}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs font-bold text-amber-600 dark:text-amber-400">Full Form: {term.fullForm}</p>
+                  <p className={`text-xs font-semibold ${isLight ? 'text-emerald-800' : 'text-emerald-300'}`}>{term.shortDefinition}</p>
+                  <p className={`text-xs leading-relaxed ${isLight ? 'text-stone-700' : 'text-zinc-300'}`}>{term.detailedExplanation}</p>
+                  
+                  <div className={`p-2.5 rounded-xl border text-xs space-y-1 ${
+                    isLight ? 'bg-emerald-50 border-emerald-200' : 'bg-emerald-950/30 border-emerald-900/40'
+                  }`}>
+                    <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400">2026 News & Current Rate</span>
+                    <p className="text-xs">{term.updatedNews2026}</p>
+                  </div>
+
+                  <div className={`pt-2 border-t ${isLight ? 'border-stone-200' : 'border-zinc-800'}`}>
+                    <p className={`text-[11px] font-medium ${isLight ? 'text-amber-800' : 'text-amber-300'}`}>
+                      <span className="font-bold">Key Exam Fact: </span>
+                      {term.keyExamFact}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* GK Brief */}
+          <div className="space-y-4 pt-4">
+            <h3 className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-amber-800' : 'text-amber-400'}`}>
+              General Knowledge Bangladesh & Economic Brief (2026)
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {GK_POINTS.map((gk) => (
+                <div key={gk.id} className={`p-5 rounded-2xl border space-y-3 ${
+                  isLight ? 'bg-[#ffffff] border-[#e2decb]' : 'bg-[#202327] border-[#31363c]'
+                }`}>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                    isLight ? 'bg-[#e9e5d9] text-stone-700' : 'bg-[#25282d] text-zinc-300'
+                  }`}>
+                    {gk.category}
+                  </span>
+                  <h4 className="text-sm font-bold">{gk.title}</h4>
+                  <ul className={`space-y-1.5 text-xs ${isLight ? 'text-stone-700' : 'text-zinc-300'}`}>
+                    {gk.keyDetails.map((detail, i) => (
+                      <li key={i} className="flex items-start space-x-1.5">
+                        <span className="text-amber-500 font-bold">•</span>
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: ENGLISH LANGUAGE PROFICIENCY */}
       {activeTab === 'english-proficiency' && (
         <div className="space-y-6">
           <div className={`p-5 rounded-2xl border ${isLight ? 'bg-[#ffffff] border-[#e2decb]' : 'bg-[#202327] border-[#31363c]'}`}>
@@ -349,80 +412,6 @@ function SubjectsContent() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      )}
-
-      {/* TAB 4: BANKING TERMS & GK */}
-      {activeTab === 'banking-gk' && (
-        <div className="space-y-6">
-          <div className={`p-5 rounded-2xl border ${isLight ? 'bg-[#ffffff] border-[#e2decb]' : 'bg-[#202327] border-[#31363c]'}`}>
-            <h2 className="text-lg font-bold mb-1">Financial & Banking Knowledge (10M) & GK (10M)</h2>
-            <p className={`text-xs ${isLight ? 'text-stone-600' : 'text-zinc-400'}`}>
-              Core monetary policy terminology, central bank regulations, and Feb 2026 political/economic transition brief.
-            </p>
-          </div>
-
-          {/* Banking Terms */}
-          <div className="space-y-4">
-            <h3 className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-emerald-800' : 'text-emerald-400'}`}>
-              Key Banking Terms & Central Bank Definitions
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {BANKING_TERMS.map((term) => (
-                <div key={term.id} className={`p-5 rounded-2xl border space-y-2 ${
-                  isLight ? 'bg-[#ffffff] border-[#e2decb]' : 'bg-[#202327] border-[#31363c]'
-                }`}>
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-base font-bold">{term.term}</h4>
-                    {term.acronym && (
-                      <span className={`text-xs font-extrabold px-2 py-0.5 rounded border ${
-                        isLight ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-amber-950/60 text-amber-300 border-amber-800/60'
-                      }`}>
-                        {term.acronym}
-                      </span>
-                    )}
-                  </div>
-                  <p className={`text-xs font-semibold ${isLight ? 'text-emerald-800' : 'text-emerald-300'}`}>{term.shortDefinition}</p>
-                  <p className={`text-xs leading-relaxed ${isLight ? 'text-stone-700' : 'text-zinc-300'}`}>{term.detailedExplanation}</p>
-                  <div className={`pt-2 border-t ${isLight ? 'border-stone-200' : 'border-zinc-800'}`}>
-                    <p className={`text-[11px] font-medium ${isLight ? 'text-amber-800' : 'text-amber-300'}`}>
-                      <span className="font-bold">Key Fact: </span>
-                      {term.keyExamFact}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* GK Brief */}
-          <div className="space-y-4 pt-4">
-            <h3 className={`text-xs font-bold uppercase tracking-wider ${isLight ? 'text-amber-800' : 'text-amber-400'}`}>
-              General Knowledge Bangladesh & Economic Brief (2026)
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {GK_POINTS.map((gk) => (
-                <div key={gk.id} className={`p-5 rounded-2xl border space-y-3 ${
-                  isLight ? 'bg-[#ffffff] border-[#e2decb]' : 'bg-[#202327] border-[#31363c]'
-                }`}>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                    isLight ? 'bg-[#e9e5d9] text-stone-700' : 'bg-[#25282d] text-zinc-300'
-                  }`}>
-                    {gk.category}
-                  </span>
-                  <h4 className="text-sm font-bold">{gk.title}</h4>
-                  <ul className={`space-y-1.5 text-xs ${isLight ? 'text-stone-700' : 'text-zinc-300'}`}>
-                    {gk.keyDetails.map((detail, i) => (
-                      <li key={i} className="flex items-start space-x-1.5">
-                        <span className="text-amber-500 font-bold">•</span>
-                        <span>{detail}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       )}

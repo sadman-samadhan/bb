@@ -3,8 +3,10 @@ export interface BankingTerm {
   category: 'Monetary Policy' | 'Banking Operations' | 'Regulatory & Basel' | 'Financial Markets & FinTech';
   term: string;
   acronym?: string;
+  fullForm: string;
   shortDefinition: string;
   detailedExplanation: string;
+  updatedNews2026: string;
   keyExamFact: string;
 }
 
@@ -18,94 +20,158 @@ export interface GKPoint {
 
 export const BANKING_TERMS: BankingTerm[] = [
   {
-    id: 'b1',
-    category: 'Monetary Policy',
-    term: 'Repo Rate (Repurchase Option)',
-    acronym: 'Repo',
-    shortDefinition: 'The interest rate at which commercial banks borrow short-term funds from Bangladesh Bank against government securities.',
-    detailedExplanation: 'When commercial banks face a short-term liquidity deficit, they pledge government treasury bills/bonds to Bangladesh Bank to borrow funds. A higher Repo rate increases borrowing costs for banks, restricting credit growth to curb inflation.',
-    keyExamFact: 'Bangladesh Bank policy (Repo) rate is currently 10.0% (held tight to control inflation).'
-  },
-  {
-    id: 'b2',
+    id: 'b-crr',
     category: 'Monetary Policy',
     term: 'Cash Reserve Ratio',
     acronym: 'CRR',
-    shortDefinition: 'The percentage of total demand and time liabilities (NDTL) that commercial banks must maintain as unremunerated cash reserves with Bangladesh Bank.',
-    detailedExplanation: 'CRR is a direct liquidity control tool. Increasing CRR drains excess liquidity directly out of the commercial banking channel into central bank vaults, reducing loanable funds.',
-    keyExamFact: 'Bi-weekly CRR requirement is 4.0% (daily minimum 3.5%) in Bangladesh.'
+    fullForm: 'Cash Reserve Ratio',
+    shortDefinition: 'The minimum percentage of total demand and time liabilities (NDTL) commercial banks must deposit as cash reserves with Bangladesh Bank.',
+    detailedExplanation: 'CRR is an unremunerated direct liquidity control tool. Increasing CRR forces banks to transfer cash into BB vaults, draining excess money supply from the banking system to curb demand-pull inflation.',
+    updatedNews2026: 'Bi-weekly CRR requirement is maintained at 4.0% (daily minimum 3.5%) in Bangladesh.',
+    keyExamFact: 'CRR is held exclusively in cash with Bangladesh Bank and earns zero interest income.'
   },
   {
-    id: 'b3',
+    id: 'b-slr',
     category: 'Monetary Policy',
     term: 'Statutory Liquidity Ratio',
     acronym: 'SLR',
-    shortDefinition: 'The proportion of total deposits commercial banks must maintain in specified liquid assets (cash, gold, unencumbered government securities).',
-    detailedExplanation: 'Unlike CRR which is held exclusively in cash at BB, SLR assets are held by the commercial bank itself in yield-bearing sovereign paper (T-bills & T-bonds) or vault cash.',
-    keyExamFact: 'SLR for conventional commercial banks is 13.0%; for Islamic banks it is 5.5%.'
+    fullForm: 'Statutory Liquidity Ratio',
+    shortDefinition: 'The proportion of total deposits commercial banks must maintain in liquid assets (cash, gold, unencumbered government treasury paper).',
+    detailedExplanation: 'Unlike CRR which is deposited in BB vaults, SLR assets remain in the bank’s own vault or portfolio as yield-bearing sovereign paper (T-bills & T-bonds).',
+    updatedNews2026: 'SLR for conventional commercial banks is 13.0%; for Shariah-compliant Islamic banks it is 5.5%.',
+    keyExamFact: 'SLR assets earn interest through government treasury securities.'
   },
   {
-    id: 'b4',
+    id: 'b-repo',
+    category: 'Monetary Policy',
+    term: 'Repo Rate (Repurchase Agreement)',
+    acronym: 'Repo',
+    fullForm: 'Repurchase Agreement / Repo Rate',
+    shortDefinition: 'The key central bank policy rate at which commercial banks borrow short-term liquidity from Bangladesh Bank against sovereign securities.',
+    detailedExplanation: 'When banks experience liquidity shortfalls, they sell government securities to BB with an agreement to repurchase them at a specified future date and rate. A higher Repo rate elevates borrowing costs across the economy.',
+    updatedNews2026: 'Bangladesh Bank policy (Repo) rate is anchored at 10.0% as part of a contractionary stance to combat inflation.',
+    keyExamFact: 'Repo rate acts as the main benchmark rate of Bangladesh monetary policy.'
+  },
+  {
+    id: 'b-sdf',
+    category: 'Monetary Policy',
+    term: 'Standing Deposit Facility',
+    acronym: 'SDF',
+    fullForm: 'Standing Deposit Facility (formerly Reverse Repo)',
+    shortDefinition: 'The lower bound rate of BB monetary policy corridor at which commercial banks deposit surplus liquidity with BB without collateral.',
+    detailedExplanation: 'SDF replaces the traditional Reverse Repo facility. It allows commercial banks to park excess un-invested cash at the central bank, setting a floor rate for interbank interest rates.',
+    updatedNews2026: 'Standing Deposit Facility (SDF) rate is 7.5% per annum.',
+    keyExamFact: 'SDF forms the lower floor (7.5%) of the 10.0% Repo monetary policy corridor.'
+  },
+  {
+    id: 'b-slf',
+    category: 'Monetary Policy',
+    term: 'Standing Lending Facility',
+    acronym: 'SLF',
+    fullForm: 'Standing Lending Facility (formerly Special Repo)',
+    shortDefinition: 'The upper bound ceiling rate of the monetary policy corridor at which BB provides emergency liquidity assistance to commercial banks.',
+    detailedExplanation: 'SLF acts as a lender-of-last-resort facility for banks facing acute liquidity stress at the end of a clearing cycle.',
+    updatedNews2026: 'Standing Lending Facility (SLF) rate is 11.5% per annum.',
+    keyExamFact: 'SLF forms the upper ceiling (11.5%) of the monetary policy corridor.'
+  },
+  {
+    id: 'b-npl',
     category: 'Banking Operations',
-    term: 'Non-Performing Loan',
+    term: 'Non-Performing Loans',
     acronym: 'NPL',
-    shortDefinition: 'A loan or advance where payment of principal or interest has remained overdue for 90 days or more.',
-    detailedExplanation: 'BB classifies NPLs into three categories based on overdue period: Substandard (SS - 3 to 6 mos), Doubtful (DF - 6 to 9 mos), and Bad/Loss (B/L - over 9 mos). Banks must maintain provisioning from 20% to 100% against these assets.',
-    keyExamFact: 'High NPL ratio (~12-14%) is the primary driver of capital erosion in state-owned commercial banks (SOCBs).'
+    fullForm: 'Non-Performing Loans',
+    shortDefinition: 'Loans or advances where principal or interest payments remain overdue for 90 days or more.',
+    detailedExplanation: 'BB classifies NPLs into three categories: Substandard (SS: 3-6 mos overdue), Doubtful (DF: 6-9 mos overdue), and Bad/Loss (B/L: over 9 mos overdue). Banks must maintain provisioning from 20% to 100% against these assets.',
+    updatedNews2026: 'NPL ratio in Bangladesh banking sector stands at ~12.5% - 14.0% of total loans, prompting BB asset quality reviews.',
+    keyExamFact: 'Bad/Loss loans require 100% provisioning from bank capital.'
   },
   {
-    id: 'b5',
+    id: 'b-camels',
     category: 'Regulatory & Basel',
     term: 'CAMELS Rating System',
     acronym: 'CAMELS',
-    shortDefinition: 'An international supervisory rating system used by BB to evaluate a bank’s overall financial health.',
-    detailedExplanation: 'CAMELS stands for: Capital Adequacy, Asset Quality, Management Capability, Earnings Performance, Liquidity position, and Sensitivity to market risk. Ratings range from 1 (Strong) to 5 (Unsatisfactory).',
-    keyExamFact: 'Used by Bangladesh Bank Department of Off-Site Supervision (DOS) for Early Warning.'
+    fullForm: 'Capital adequacy, Asset quality, Management, Earnings, Liquidity, Sensitivity to market risk',
+    shortDefinition: 'An international supervisory rating framework used by BB to evaluate a commercial bank’s overall health.',
+    detailedExplanation: 'CAMELS evaluates 6 core dimensions: Capital adequacy, Asset quality, Management capability, Earnings performance, Liquidity position, and Sensitivity to market risk. Banks receive composite ratings from 1 (Strong) to 5 (Unsatisfactory).',
+    updatedNews2026: 'Enforced by Bangladesh Bank Department of Off-Site Supervision (DOS) for early warning bank inspection.',
+    keyExamFact: 'Used for early warning intervention before bank insolvency or merger.'
   },
   {
-    id: 'b6',
+    id: 'b-basel3',
     category: 'Regulatory & Basel',
     term: 'Basel III Accord',
     acronym: 'Basel III',
-    shortDefinition: 'Global regulatory framework on bank capital adequacy, stress testing, and market liquidity risk.',
-    detailedExplanation: 'Requires banks to maintain a minimum Capital Adequacy Ratio (CAR) of 10% of Risk-Weighted Assets (RWA) plus a Capital Conservation Buffer (CCB) of 2.5%, totaling 12.5%. Introduces Liquidity Coverage Ratio (LCR) and Net Stable Funding Ratio (NSFR).',
-    keyExamFact: 'Minimum CAR in Bangladesh is 10.0% + 2.5% CCB = 12.5% of RWA.'
+    fullForm: 'Third Basel Accord on Bank Capital & Liquidity Standards',
+    shortDefinition: 'Global regulatory framework on bank capital adequacy, stress testing, and liquidity risk.',
+    detailedExplanation: 'Basel III mandates a minimum Capital Adequacy Ratio (CAR) of 10% of Risk-Weighted Assets (RWA) plus a Capital Conservation Buffer (CCB) of 2.5%, totaling 12.5%. Introduces Liquidity Coverage Ratio (LCR) and Net Stable Funding Ratio (NSFR).',
+    updatedNews2026: 'Minimum CAR in Bangladesh is 10.0% + 2.5% CCB = 12.5% of RWA.',
+    keyExamFact: 'LCR requires 100% high-quality liquid assets to survive 30 days stress scenario.'
   },
   {
-    id: 'b7',
-    category: 'Financial Markets & FinTech',
-    term: 'Call Money Rate',
-    acronym: 'Call Money',
-    shortDefinition: 'The interest rate paid on overnight interbank borrowing to meet immediate reserve requirements.',
-    detailedExplanation: 'When a bank experiences a sudden cash shortfall at the end of a business day, it borrows from surplus banks in the call money market. Spikes in call money rates indicate interbank liquidity stress.',
-    keyExamFact: 'Call money rate reflects short-term liquidity tightness in Bangladesh\'s money market.'
+    id: 'b-swift',
+    category: 'Banking Operations',
+    term: 'SWIFT Code / Messaging',
+    acronym: 'SWIFT',
+    fullForm: 'Society for Worldwide Interbank Financial Telecommunication',
+    shortDefinition: 'A secure global messaging network used by financial institutions to transmit international payment orders.',
+    detailedExplanation: 'SWIFT assigns an 8 or 11 character BIC code (Bank Identifier Code) to each bank. It handles international wire transfers, Letters of Credit, and foreign exchange confirmations.',
+    updatedNews2026: 'SWIFT messaging integration with Bangladesh Bank forex reserve tracking & anti-money laundering monitoring.',
+    keyExamFact: 'SWIFT does not transfer funds directly; it sends encrypted secure payment instructions.'
   },
   {
-    id: 'b8',
+    id: 'b-lc',
     category: 'Banking Operations',
     term: 'Letter of Credit',
     acronym: 'L/C',
-    shortDefinition: 'A financial guarantee issued by an opening bank assuring payment to a seller/exporter upon presentation of compliant shipping documents.',
-    detailedExplanation: 'Essential instrument in international trade finance. Regulated globally by ICC Uniform Customs and Practice for Documentary Credits (UCP 600). Margin requirements on L/C opening are adjusted by BB to control import demand.',
-    keyExamFact: 'Types: Irrevocable, Confirmed, Sight, Deferred/Usance L/C.'
+    fullForm: 'Letter of Credit',
+    shortDefinition: 'A financial guarantee issued by an opening bank assuring payment to an exporter upon presentation of compliant shipping documents.',
+    detailedExplanation: 'Governed globally by ICC Uniform Customs and Practice for Documentary Credits (UCP 600). Margin requirements (10% to 100%) are set by BB to manage import foreign exchange outflows.',
+    updatedNews2026: 'BB relaxed L/C margin requirements for essential food items and fuel imports while monitoring luxury goods.',
+    keyExamFact: 'Primary types: Irrevocable L/C, Confirmed L/C, Sight L/C, Deferred/Usance L/C.'
   },
   {
-    id: 'b9',
-    category: 'Regulatory & Basel',
-    term: 'Financial Intelligence Unit & AML/CFT',
-    acronym: 'BFIU',
-    shortDefinition: 'The central agency responsible for analyzing suspicious transaction reports (STRs) and preventing money laundering.',
-    detailedExplanation: 'Established under the Money Laundering Prevention Act, 2012. BFIU monitors Cash Transaction Reports (CTRs) over Tk 10 Lakh and enforces Know Your Customer (KYC) / Uniform Account Opening Forms.',
-    keyExamFact: 'BFIU operates as an autonomous unit within Bangladesh Bank.'
-  },
-  {
-    id: 'b10',
+    id: 'b-callmoney',
     category: 'Financial Markets & FinTech',
-    term: 'Deposit Insurance Scheme',
-    acronym: 'DIS',
-    shortDefinition: 'A safety net administered by BB to protect small depositors in the event of a bank liquidation.',
-    detailedExplanation: 'Enacted under the Deposit Insurance Act 2000. Premium is collected from banks into the Deposit Insurance Trust Fund (DITF).',
-    keyExamFact: 'Current coverage limit is up to Tk 2,00,000 (2 Lakh Taka) per depositor per bank.'
+    term: 'Call Money Rate',
+    acronym: 'Call Money',
+    fullForm: 'Call Money Rate (Overnight Interbank Rate)',
+    shortDefinition: 'The interest rate paid on overnight interbank borrowing to meet immediate daily clearing and reserve shortfalls.',
+    detailedExplanation: 'When a bank experiences a cash deficit at the end of a business day, it borrows overnight funds from surplus banks in the call money market. Spikes in call money rates indicate severe market liquidity stress.',
+    updatedNews2026: 'Weighted average Call Money Rate fluctuates between 8.5% and 9.5% in line with the 10% Repo policy rate.',
+    keyExamFact: 'Reflects immediate overnight liquidity conditions in the interbank market.'
+  },
+  {
+    id: 'b-tbills',
+    category: 'Financial Markets & FinTech',
+    term: 'Treasury Bills & Treasury Bonds',
+    acronym: 'T-Bills & T-Bonds',
+    fullForm: 'Treasury Bills (Short-term) & Treasury Bonds (Long-term)',
+    shortDefinition: 'Sovereign debt instruments issued by Bangladesh Bank on behalf of the government to fund fiscal budget deficits.',
+    detailedExplanation: 'T-Bills have maturities of 91-day, 182-day, and 364-day issued at a discount. T-Bonds have maturities of 2, 5, 10, 15, and 20 years paying coupon interest semi-annually.',
+    updatedNews2026: 'BB conducts regular auctions of T-bills and T-bonds; yield rates have risen above 11-12% due to tight monetary policy.',
+    keyExamFact: 'T-Bills are zero-coupon short-term discount instruments; T-Bonds are coupon-bearing long-term bonds.'
+  },
+  {
+    id: 'b-agent',
+    category: 'Financial Markets & FinTech',
+    term: 'Agent Banking',
+    acronym: 'Agent Banking',
+    fullForm: 'Agent Banking Services',
+    shortDefinition: 'Providing banking services to unbanked rural populations through third-party agents using biometric authorization.',
+    detailedExplanation: 'Regulated under BB Agent Banking Guidelines 2013. Agents offer account opening, cash deposit/withdrawal, remittance disbursement, utility bill payment, and loan processing on behalf of commercial banks.',
+    updatedNews2026: 'Over 21,000 agent banking outlets operate across Bangladesh, disbursing substantial rural remittances.',
+    keyExamFact: 'Biometric fingerprint authorization is mandatory for all agent banking transactions.'
+  },
+  {
+    id: 'b-mfs',
+    category: 'Financial Markets & FinTech',
+    term: 'Mobile Financial Services',
+    acronym: 'MFS',
+    fullForm: 'Mobile Financial Services (e.g. bKash, Nagad, Rocket)',
+    shortDefinition: 'Bank-led electronic financial services allowing account maintenance and fund transfers via mobile phones.',
+    detailedExplanation: 'Regulated under BB Bangladesh Mobile Financial Services Regulations 2022. MFS providers operate under a bank-led model or subsidiary structure to drive financial inclusion.',
+    updatedNews2026: 'Daily MFS transactions in Bangladesh exceed Tk 4,000 Crore, driving digital financial inclusion.',
+    keyExamFact: 'MFS accounts must be linked to NID and verified through National Identity database API.'
   }
 ];
 
